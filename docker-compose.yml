@@ -1,0 +1,17 @@
+services:
+  uptime-watch:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      CHECK_INTERVAL_SECONDS: "30"
+      # To monitor your own sites: copy targets.example.json to targets.json,
+      # edit it, then uncomment the next two lines.
+      # TARGETS_FILE: /config/targets.json
+    volumes:
+      - uptime-data:/data
+      # - ./targets.json:/config/targets.json:ro
+    restart: unless-stopped
+
+volumes:
+  uptime-data:

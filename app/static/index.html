@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uptime Watch</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Uptime Watch</h1>
+      <p class="sub" id="sub">Loading&hellip;</p>
+    </div>
+    <button id="check-now" type="button">Check now</button>
+  </header>
+
+  <main>
+    <section class="tiles" aria-label="Summary">
+      <div class="tile"><span class="tile-label">Targets up</span><span class="tile-value" id="tile-up">&ndash;</span></div>
+      <div class="tile"><span class="tile-label">Average latency</span><span class="tile-value" id="tile-latency">&ndash;</span></div>
+      <div class="tile"><span class="tile-label">Open incidents</span><span class="tile-value" id="tile-incidents">&ndash;</span></div>
+    </section>
+
+    <section aria-labelledby="targets-h">
+      <h2 id="targets-h">Targets</h2>
+      <div id="targets" class="grid"></div>
+    </section>
+
+    <section aria-labelledby="incidents-h">
+      <h2 id="incidents-h">Recent incidents</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Target</th><th>Started</th><th>Duration</th><th>Status</th><th>Last error</th></tr>
+          </thead>
+          <tbody id="incidents"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="tip" role="tooltip" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
